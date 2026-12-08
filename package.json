@@ -1,0 +1,3 @@
+{"name":"student-music","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build"},
+"dependencies":{"firebase":"^10.14.1","lucide-react":"^0.383.0","react":"^18.3.1","react-dom":"^18.3.1"},
+"devDependencies":{"vite":"^5.4.11","@vitejs/plugin-react":"^4.3.4","tailwindcss":"^4.0.0","@tailwindcss/vite":"^4.0.0"}}

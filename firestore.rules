@@ -1,0 +1,11 @@
+rules_version='2';
+service cloud.firestore { match /databases/{db}/documents {
+  function signed(){ return request.auth != null; }
+  function owner(){ return signed() && request.auth.token.email == 'OWNER@EXAMPLE.COM'; }
+  match /site/config { allow read: if true; allow write: if owner(); }
+  match /requests/{id} {
+    allow create: if signed() && request.resource.data.text is string && request.resource.data.text.size() < 120;
+    allow read, delete: if owner(); }
+  match /presence/{id} { allow write: if signed() && request.auth.uid == id; allow read: if owner(); }
+  match /plays/{id} { allow create, update: if signed(); allow read, delete: if owner(); }
+}}
